@@ -1,0 +1,182 @@
+/* Styles for the booking pages (booking + my bookings), merged from the old
+   booking app. Everything is scoped under .page so it can't affect the event pages. */
+.page, .page * { margin: 0; padding: 0; }
+.page { max-width: 1000px; margin: 0 auto; }
+.page button, .page input, .page select { font: inherit; }
+.page .back { display: inline-block; margin-bottom: 12px; }
+.page .cover__label { padding: 4px 12px; }
+
+/* Page */
+.page > h1 { font-size: 2rem; margin-bottom: 8px; }
+.page .subtitle { margin-bottom: 20px; }
+.page .panel {
+  background: var(--surface);
+  border: 1px solid var(--powder-blue);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+.page .panel h2 { font-size: 1.15rem; margin-bottom: 8px; }
+
+/* Event details */
+.page .event-details {
+  display: flex;
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--powder-blue) 35%, white);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.page .event-details .cover { width: 40%; height: auto; min-height: 200px; border-radius: 0; padding: 14px; }
+.page .event-info { flex: 1; align-self: center; padding: 20px 24px; }
+.page .event-description { margin-top: 12px; }
+
+/* Tickets */
+.page .ticket-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--powder-blue);
+}
+.page .ticket-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--lilac-ash) 30%, white);
+  font-size: 1.5rem;
+}
+.page .ticket-price { color: var(--steel-blue); font-size: 1.15rem; }
+.page .quantity-controls { display: flex; align-items: center; gap: 12px; }
+.page .quantity-controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--powder-blue);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--shadow-grey);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.page .quantity-controls span { min-width: 24px; text-align: center; font-weight: 700; }
+
+/* Order summary */
+.page .price-row { display: flex; justify-content: space-between; gap: 16px; font-size: 0.95rem; }
+.page .price-row.total {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--powder-blue);
+  font-size: 1.2rem;
+}
+.page .demo-note { margin-top: 8px; text-align: center; font-size: 0.8rem; }
+
+/* Buttons */
+.page .button {
+  padding: 7px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.page .button.primary { background: var(--shadow-grey); color: var(--surface); }
+.page .button.primary:hover:not(:disabled) { background: var(--steel-blue); }
+.page .button.outline { background: var(--surface); border-color: var(--steel-blue); color: var(--shadow-grey); }
+.page .button.danger { background: var(--surface); border-color: var(--lilac-ash); color: var(--shadow-grey); }
+.page .button.outline:hover, .page .button.danger:hover:not(:disabled) { background: var(--powder-blue); }
+.page .button.full { width: 100%; margin-top: 12px; padding: 10px; }
+.page button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Booking cards */
+.page .booking-card {
+  background: var(--surface);
+  border: 1px solid var(--powder-blue);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.page .booking-main {
+  display: grid;
+  grid-template-columns: 130px 1fr 180px 160px;
+  gap: 18px;
+}
+.page .booking-image { width: 130px; height: 140px; border-radius: 10px; object-fit: cover; }
+.page .booking-image.placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--steel-blue), var(--lilac-ash));
+  font-size: 2.5rem;
+}
+.page .booking-info { font-size: 0.9rem; }
+.page .booking-info h2 { font-size: 1.15rem; }
+.page .ticket-meta { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--powder-blue); }
+.page .booking-price {
+  align-self: center;
+  padding-left: 18px;
+  border-left: 1px solid var(--powder-blue);
+  font-size: 0.85rem;
+}
+.page .booking-price strong { display: block; color: var(--steel-blue); font-size: 1.25rem; }
+.page .booking-actions { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.page .booking-actions .button { font-size: 0.85rem; }
+.page .status {
+  align-self: flex-end;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.page .status.upcoming { background: var(--powder-blue); }
+.page .status.completed { background: var(--steel-blue); color: var(--surface); }
+.page .status.cancelled { background: var(--grey); color: var(--surface); }
+
+/* Ticket and feedback */
+.page .ticket-pass {
+  margin-top: 14px;
+  padding: 16px;
+  border: 2px dashed var(--steel-blue);
+  border-radius: 10px;
+  text-align: center;
+}
+.page .feedback { margin-top: 14px; border-top: 1px solid var(--powder-blue); }
+.page .feedback section { padding-top: 14px; }
+.page .feedback ul { list-style: none; }
+.page .feedback li {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.page .feedback form { display: flex; gap: 8px; margin-top: 8px; }
+.page .feedback input, .page .feedback select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--grey);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--shadow-grey);
+}
+.page .stars button {
+  border: none;
+  background: none;
+  color: var(--powder-blue);
+  font-size: 2rem;
+  cursor: pointer;
+}
+.page .stars button.active { color: var(--steel-blue); }
+
+/* Smaller screens */
+@media (max-width: 760px) {
+  .page .booking-main { grid-template-columns: 90px 1fr; }
+  .page .booking-image { width: 90px; height: 110px; }
+  .page .booking-price, .page .booking-actions { grid-column: 1 / -1; padding-left: 0; border-left: none; }
+}
+@media (max-width: 560px) {
+  .page .event-details { flex-direction: column; }
+  .page .event-details .cover { width: 100%; height: 200px; min-height: 0; }
+  .page .ticket-row { grid-template-columns: auto 1fr; gap: 12px; }
+  .page .feedback form { flex-direction: column; }
+}
