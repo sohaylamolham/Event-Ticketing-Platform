@@ -1,52 +1,86 @@
+const mongoose=require("mongoose")
 
-const mongoose = require("mongoose");
+const eventSchema=  new mongoose.Schema({
 
-const eventSchema = new mongoose.Schema(
+
+title:{
+    type:String,
+    unique:false,
+    required:true,
+
+},
+organizerID:{
+    type:mongoose.Schema.Types.ObjectId,
+    ref:"User",
+    unique:false,
+    required:true,
+
+},description:{
+    type:String,
+    unique:false,
+    required:true,
+
+},date:{
+    type:Date,
+    unique:false,
+    required:true,
+
+},
+
+eventType:{
+    type:String,
+    enum:["online","onsite"],
+    unique:false,
+    required:true,
+
+}
+
+,
+place:{
+    type:String,
+    unique:false,
+    required:true,
+
+},image:{
+    type:String,
+    unique:false,
+    required:true,
+},status:{
+    type:String,
+    enum:["upcoming","cancelled","completed"],
+    unique:false,
+    required:true,
+},
+
+ticketTypes: [
     {
-        organizerId: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
+        name: {
+            type: String,
             required: true
         },
 
-        title: {
-            type: String,
+        price: {
+            type: Number,
             required: true,
-            trim: true
+            min: 0 //عشان يعني ما تبقاش سالبة
         },
 
-        description: {
-            type: String,
-            required: true
-        },
-
-        category: {
-            type: String,
-            required: true
-        },
-
-        date: {
-            type: Date,
-            required: true
-        },
-
-        venue: {
-            type: String,
-            required: true
-        },
-
-        image: {
-            type: String,
-            default: ""
-        },
-
-        status: {
-            type: String,
-            enum: ["upcoming", "cancelled", "completed"],
-            default: "upcoming"
+        totalQuantity: {
+            type: Number,
+            required: true,
+            min: 0
         }
-    },
-    { timestamps: true }
-);
+        ,
+        availableQuantity: {
+            type: Number,
+            required: true,
+            min: 0
+        }
+    }
+]
 
-module.exports = mongoose.model("Event", eventSchema);
+
+
+})
+
+module.exports=mongoose.model("event",eventSchema)
